@@ -1,0 +1,30 @@
+{
+  "run_name": "lora-a-s43_flores-devtest_en-mai",
+  "model": "ai4bharat/indictrans2-en-indic-dist-200M",
+  "test_set": "flores",
+  "split": "devtest",
+  "direction": "en-mai",
+  "n_sentences": 1012,
+  "normalization": "indicnlp-hi (nukta + alternative forms)",
+  "chrF++": 47.99,
+  "BLEU": 16.85,
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "COMET": 0.6609,
+  "CometKiwi": 0.7029,
+  "off_target_rate": 0.0672,
+  "hindi_rate": 0.0553,
+  "lid_label_counts": {
+    "__label__mai_Deva": 944,
+    "__label__hin_Deva": 56,
+    "__label__mag_Deva": 4,
+    "__label__bho_Deva": 3,
+    "__label__doi_Deva": 2,
+    "__label__anp_Deva": 2,
+    "__label__gmh_Latn": 1
+  },
+  "lid_model": "cis-lmu/glotlid/model_v4.bin@e9592e0a",
+  "comet_model": "Unbabel/wmt22-comet-da",
+  "kiwi_model": "Unbabel/wmt22-cometkiwi-da",
+  "evaluated_at": "2026-11-29 02:46:02"
+}
