@@ -1,0 +1,22 @@
+{
+  "draft_b_nllb_3b3": {
+    "column": "draft_b_nllb_3b3",
+    "family": "nllb",
+    "model": "facebook/nllb-200-3.3B",
+    "revision": "1a07f7d195896b2114afcb79b7b57ab512e7b43e",
+    "use_cache": true,
+    "num_beams": 4,
+    "n_sentences": 448,
+    "made_at": "2026-11-29 03:42:22"
+  },
+  "draft_a_it2_1b": {
+    "column": "draft_a_it2_1b",
+    "family": "indictrans2",
+    "model": "ai4bharat/indictrans2-en-indic-1B",
+    "revision": "89cd0007fd7b9e0693a2fd4404d187e07dac79fd",
+    "use_cache": false,
+    "num_beams": 4,
+    "n_sentences": 448,
+    "made_at": "2026-11-29 03:49:40"
+  }
+}
