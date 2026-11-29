@@ -46,9 +46,15 @@ class NLLBTranslator:
                  revision: str | None = None):
         from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
+        import torch
+
         self.tok = AutoTokenizer.from_pretrained(model_name, src_lang=LANG_CODES[src], revision=revision)
-        model = AutoModelForSeq2SeqLM.from_pretrained(model_name, revision=revision)
-        if fp16 and device == "cuda":
+        half = fp16 and device == "cuda"
+        # load straight into half precision: same weights as loading in fp32 and calling .half(), but half
+        # the memory while loading (NLLB-3.3B in fp32 would nearly fill a free Colab machine's 12 GB RAM)
+        model = AutoModelForSeq2SeqLM.from_pretrained(model_name, revision=revision,
+                                                      dtype=torch.float16 if half else None)
+        if half:
             model = model.half()  # half precision: half the memory, faster on a T4
         self.model = model.to(device).eval()
         self.device = device
