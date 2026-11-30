@@ -1,0 +1,53 @@
+# Fine-tuning data, arm B (plan section 4.3): NEW tourism pairs the model has not seen.
+# English sentences come from English Wikivoyage pages about India that are NOT test destinations; their Hindi
+# side is machine-translated by a larger teacher model that is not evaluated in this project
+# (sequence-level knowledge distillation / "forward translation").
+#
+# Run (three stages; see src/build_arm_b.py):
+#   python src/build_arm_b.py --config configs/finetune_arm_b.yaml --stage collect                    # CPU, ~30 min
+#   /content/venv-eval/bin/python src/build_arm_b.py --config configs/finetune_arm_b.yaml --stage translate   # GPU
+#   python src/build_arm_b.py --config configs/finetune_arm_b.yaml --stage filter                     # GPU (LaBSE)
+#
+# NOTE for the report: arm A = re-emphasised data IndicTrans2 has already seen (ILCI + Samanantar);
+# arm B = unseen in-domain English with synthetic Hindi. Same size, same LoRA settings: only the data differs.
+# CAVEAT: the teacher (IndicTrans2-1B) is also the model behind draft A of the tourism test references. The
+# analysis must therefore check arm B's tourism gains separately on references that stayed closer to draft B.
+name: arm_b
+
+wikivoyage:
+  root_category: "Category:India"
+  max_depth: 8                 # category levels below the root (India -> region -> state -> division -> ...)
+  exclude_from: configs/wikivoyage.yaml   # its destinations are the TEST pages: never used here
+  exclude_title_words: [disambiguation]
+
+# English sentence filters (same as the test-set collection, so the style matches)
+min_words: 5
+max_words: 40
+include_listings: true
+per_page_max: 30               # at most this many sentences per page (big cities must not dominate)
+target_sentences: 16000        # stop collecting at this many (filtering removes some; arm A has 13,754 train + 500 dev)
+
+teacher:
+  model: ai4bharat/indictrans2-en-indic-1B
+  revision: 89cd0007fd7b9e0693a2fd4404d187e07dac79fd   # same commit as draft A
+  num_beams: 4
+  max_length: 256
+  batch_size: 16
+  use_cache: false             # IndicTrans2's remote code breaks with the new transformers cache (output identical)
+
+# Pair filters on (English, synthetic Hindi) - same values as arm A
+pair_min_words: 3
+pair_max_words: 60             # Hindi usually has more words than English, so this is looser than max_words
+min_script_share: 0.6
+max_length_ratio: 2.5
+alignment:                     # LaBSE: drops hallucinated or truncated translations
+  model: sentence-transformers/LaBSE
+  revision: 836121a0533e5664b21c7aacc5d22951f2b8b25b
+  min_score: 0.75
+  batch_size: 128
+
+# Size: matched to arm A, so the two arms differ only in WHERE the data comes from
+train_size: 13754
+dev_size: 500
+seed: 42
+near_dup_ngram: 8              # same strict test-overlap rule as arm A

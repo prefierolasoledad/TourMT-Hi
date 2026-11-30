@@ -18,6 +18,10 @@ checkpoints/
 # raw fine-tuning corpora (licences + size); only scripts are committed
 data/finetune/*
 !data/finetune/.gitkeep
+# ...except arm B's pinned Wikivoyage page list (small; makes the data reproducible)
+!data/finetune/arm_b/
+data/finetune/arm_b/*
+!data/finetune/arm_b/pages.tsv
 
 # quick smoke-test outputs
 outputs/*_limit*/
