@@ -1,0 +1,17 @@
+run_name: nllb600m_in22-tourism_en-mai
+model: facebook/nllb-200-distilled-600M
+model_family: nllb
+test_set: in22_tourism
+split: test
+direction: en-mai
+decoding:
+  num_beams: 4
+  max_length: 256
+  batch_size: 16
+  use_cache: true
+fp16: true
+seed: 42
+output_root: outputs
+revision: null
+adapter: null
+limit: null

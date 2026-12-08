@@ -1,0 +1,15 @@
+{
+  "in22_tourism_sentences": 171,
+  "checked_against": [
+    "arm_a/train",
+    "arm_a/dev",
+    "arm_b/train",
+    "arm_b/dev"
+  ],
+  "pairs_checked": 28508,
+  "excluded": 2,
+  "excluded_ids": {
+    "gen-31": "arm_a/train (near_dup)",
+    "gen-23": "arm_b/train (near_dup)"
+  }
+}
