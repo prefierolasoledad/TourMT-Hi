@@ -1,0 +1,15 @@
+# Zero-shot baseline (plan section 5.1). Run: python src/translate.py --config configs/nllb600m_tourism-test_en-mai.yaml
+run_name: nllb600m_tourism-test_en-mai
+model: facebook/nllb-200-distilled-600M
+model_family: nllb
+test_set: tourism
+split: test
+direction: en-mai
+decoding:
+  num_beams: 4
+  max_length: 256
+  batch_size: 16
+fp16: true
+seed: 42
+output_root: outputs
+# Maithili: only the ~100 sentences that have a Maithili reference (rows with an empty 'mai' are skipped)

@@ -28,9 +28,8 @@ COLUMNS = ["order", "id", "category_guess", "english", "keep", "maithili", "minu
 SPEAKER_COLUMNS = ["keep", "maithili", "minutes", "notes"]
 
 
-def read_tsv(path: Path) -> list[dict]:
-    with open(path, encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_tourism_test import read_tsv  # noqa: E402  (reads UTF-8 and Excel's UTF-16 files)
 
 
 def balanced_order(rows: list[dict], seed: int) -> list[dict]:
