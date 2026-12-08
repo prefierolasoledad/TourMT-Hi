@@ -1,0 +1,248 @@
+{
+  "name": "arm_b",
+  "config": {
+    "name": "arm_b",
+    "wikivoyage": {
+      "root_category": "Category:India",
+      "max_depth": 8,
+      "exclude_from": "configs/wikivoyage.yaml",
+      "exclude_title_words": [
+        "disambiguation"
+      ]
+    },
+    "min_words": 5,
+    "max_words": 40,
+    "include_listings": true,
+    "per_page_max": 30,
+    "target_sentences": 16000,
+    "teacher": {
+      "model": "ai4bharat/indictrans2-en-indic-1B",
+      "revision": "89cd0007fd7b9e0693a2fd4404d187e07dac79fd",
+      "num_beams": 4,
+      "max_length": 256,
+      "batch_size": 16,
+      "use_cache": false
+    },
+    "pair_min_words": 3,
+    "pair_max_words": 60,
+    "min_script_share": 0.6,
+    "max_length_ratio": 2.5,
+    "alignment": {
+      "model": "sentence-transformers/LaBSE",
+      "revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+      "min_score": 0.75,
+      "batch_size": 128
+    },
+    "train_size": 13754,
+    "dev_size": 500,
+    "seed": 42,
+    "near_dup_ngram": 8
+  },
+  "labse_quantiles": {
+    "p5": 0.7986,
+    "p10": 0.8222,
+    "p25": 0.8542,
+    "p50": 0.8851,
+    "p75": 0.9118,
+    "p90": 0.9319
+  },
+  "low_alignment_examples": [
+    {
+      "labse": 0.7497,
+      "en": "Peafowls are very common to spot.",
+      "hi": "मोरों को देखना बहुत आम है।"
+    },
+    {
+      "labse": 0.7496,
+      "en": "The cheap dormitories tend to book out completely.",
+      "hi": "सस्ते छात्रावास पूरी तरह से बुक हो जाते हैं।"
+    },
+    {
+      "labse": 0.7492,
+      "en": "MLA Pesarattu is a popular variation of pesarattu filled with spices.",
+      "hi": "एम. एल. ए. पेसारट्टू मसालों से भरे पेसारट्टू का एक लोकप्रिय रूप है।"
+    },
+    {
+      "labse": 0.7489,
+      "en": "The Kartavya Path is flanked by ministry buildings at both sides.",
+      "hi": "कर्तव्य पथ के दोनों तरफ मंत्रालय की इमारतें हैं।"
+    },
+    {
+      "labse": 0.7488,
+      "en": "Famous for their beef chili.",
+      "hi": "यह अपने गोमांस मिर्च के लिए प्रसिद्ध है।"
+    },
+    {
+      "labse": 0.7487,
+      "en": "Good Soya Chaap is available at shops on Nayi sadak near Tejgarhi chauraha.",
+      "hi": "तेजगढी चौराहा के पास नई सड़क पर दुकानों पर अच्छा सोया चाप उपलब्ध है।"
+    },
+    {
+      "labse": 0.7485,
+      "en": "There's a Kali temple next to his house.",
+      "hi": "उनके घर के बगल में एक काली मंदिर है।"
+    },
+    {
+      "labse": 0.7485,
+      "en": "They can be covered by walk.",
+      "hi": "उन्हें पैदल घुमाया जा सकता है।"
+    },
+    {
+      "labse": 0.7485,
+      "en": "Frequented by locals, both families and young adults, in the evening.",
+      "hi": "शाम को अक्सर स्थानीय लोग, दोनों परिवार और युवा वयस्क आते हैं।"
+    },
+    {
+      "labse": 0.7481,
+      "en": "Then, you need to enter the sanctum of mutt through the queue complex in front of mutt.",
+      "hi": "फिर, आपको मठ के सामने कतार परिसर के माध्यम से मठ के गर्भगृह में प्रवेश करने की आवश्यकता है।"
+    }
+  ],
+  "collect": {
+    "stage": "collect",
+    "pages": 783,
+    "sentences": 16024,
+    "counts": {
+      "sentences_read": 47376,
+      "removed_bad_end": 2342,
+      "removed_too_short": 4886,
+      "removed_too_long": 499,
+      "removed_bad_start": 1965,
+      "removed_page_cap": 20277,
+      "pages_used": 783,
+      "removed_devanagari": 134,
+      "removed_non_latin": 171,
+      "removed_coordinates": 314,
+      "removed_overlap_near_dup": 80,
+      "overlap_with_tourism_candidates_english": 133,
+      "removed_phone_number": 84,
+      "removed_duplicate": 473,
+      "removed_unbalanced_brackets": 39,
+      "removed_url_or_email": 29,
+      "removed_overlap_exact": 59,
+      "overlap_with_flores_devtest_en": 5,
+      "overlap_with_flores_dev_en": 1
+    },
+    "excluded_test_destinations": [
+      "Agra",
+      "Alappuzha",
+      "Amritsar",
+      "Bodh Gaya",
+      "Darjeeling",
+      "Hampi",
+      "Jaipur",
+      "Jaisalmer",
+      "Khajuraho",
+      "Kochi",
+      "Leh",
+      "Madurai",
+      "Mysore",
+      "Pondicherry",
+      "Puri",
+      "Rishikesh",
+      "Shillong",
+      "Shimla",
+      "Udaipur",
+      "Varanasi"
+    ],
+    "flores_overlap_checked": true,
+    "test_sentences_indexed": {
+      "flores_dev_en": 997,
+      "flores_dev_hi": 997,
+      "flores_dev_mai": 997,
+      "flores_devtest_en": 1012,
+      "flores_devtest_hi": 1012,
+      "flores_devtest_mai": 1012,
+      "tourism_candidates_english": 5675,
+      "tourism_shortlist_english": 448
+    }
+  },
+  "teacher": {
+    "model": "ai4bharat/indictrans2-en-indic-1B",
+    "revision": "89cd0007fd7b9e0693a2fd4404d187e07dac79fd",
+    "num_beams": 4,
+    "max_length": 256,
+    "batch_size": 16,
+    "use_cache": false,
+    "device": "Tesla T4",
+    "versions": {
+      "python": "3.11.18",
+      "torch": "2.15.0+cu132",
+      "transformers": "4.57.6",
+      "datasets": "5.0.1",
+      "sentencepiece": "0.2.3",
+      "IndicTransToolkit": "not installed",
+      "peft": "0.22.0"
+    },
+    "finished_at": "2026-12-08 09:53:27"
+  },
+  "filter_counts": {
+    "translated": 16024,
+    "removed_length_ratio": 1,
+    "removed_too_long": 1,
+    "removed_wrong_script": 1,
+    "removed_overlap": 2,
+    "removed_low_alignment": 188,
+    "kept": 15831
+  },
+  "final": {
+    "train": 13754,
+    "dev": 500,
+    "train_pages": 748,
+    "dev_pages": 25
+  },
+  "examples": [
+    {
+      "title": "Goa",
+      "en": "Goa has become India's creative hub, attracting artists, designers, coders and engineers.",
+      "hi": "गोवा कलाकारों, डिजाइनरों, कोडर्स और इंजीनियरों को आकर्षित करने वाला भारत का रचनात्मक केंद्र बन गया है।"
+    },
+    {
+      "title": "Bigul",
+      "en": "Nearby villagers used to come here after listening to the bigul to contribute their grains, cloths, cattels etc. as lagaan.",
+      "hi": "आस-पास के ग्रामीण बिगुल सुनकर अपना अनाज, कपड़े, मवेशी आदि को लगान के रूप में दान करने के लिए यहां आते थे।"
+    },
+    {
+      "title": "Diu",
+      "en": "The city has many beaches which one may choose as per their tastes.",
+      "hi": "शहर में कई समुद्र तट हैं जिन्हें कोई भी अपनी पसंद के अनुसार चुन सकता है।"
+    },
+    {
+      "title": "Satpura National Park",
+      "en": "Permit package is of ₹1750/- which includes safari (in the range of 20-30 km) and boating.",
+      "hi": "परमिट पैकेज ₹1750/- का है जिसमें सफारी (20-30 किमी की सीमा में) और नौका विहार शामिल हैं।"
+    },
+    {
+      "title": "Ghangaria",
+      "en": "Inquire all necessary information from the Gurudwara in Rishikesh.",
+      "hi": "ऋषिकेश के गुरुद्वारे से सभी आवश्यक जानकारी लें।"
+    },
+    {
+      "title": "Andaman and Nicobar Islands",
+      "en": "Most of the guides work as volunteers and have been serving tourists for many years.",
+      "hi": "अधिकांश गाइड स्वयंसेवकों के रूप में काम करते हैं और कई वर्षों से पर्यटकों की सेवा कर रहे हैं।"
+    },
+    {
+      "title": "Delhi/Old Delhi",
+      "en": "This always-packed, two-story outlet in the heart of Chandni Chowk was its first in Delhi and dates back to 1924.",
+      "hi": "चांदनी चौक के केंद्र में यह हमेशा खचाखच भरा, दो मंजिला आउटलेट दिल्ली में इसका पहला था और 1924 का है।"
+    },
+    {
+      "title": "Rewa",
+      "en": "In terms of economy and infrastructure, Rewa is developing rapidly as an industrial hub with significant contributions from companies like VTL, NCL, and Jaypee Cement.",
+      "hi": "अर्थव्यवस्था और बुनियादी ढांचे के संदर्भ में, रीवा वी. टी. एल., एन. सी. एल. और जेपी सीमेंट जैसी कंपनियों के महत्वपूर्ण योगदान के साथ एक औद्योगिक केंद्र के रूप में तेजी से विकसित हो रहा है।"
+    },
+    {
+      "title": "Toranagallu",
+      "en": "Toranagallu is a village in Northern Karnataka.",
+      "hi": "तोरानागल्लू उत्तरी कर्नाटक का एक गाँव है।"
+    },
+    {
+      "title": "North Konkan",
+      "en": "The trains that pass through this station include: Suburban: Churchgate-Dahanu Road EMUs (fast and slow) and Panvel-Dahanu Road MEMUs Express/Mail: Flying Ranee SF Express, Gujarat Mail, Saurashtra Mail, Ranakpur Express, Lok Shakti SF Express, Dehradun Express, Khandesh Express, Swaraj Express.",
+      "hi": "इस स्टेशन से गुजरने वाली ट्रेनों में शामिल हैंः उपनगरीयः चर्चगेट-डहाणू रोड ई. एम. यू. (तेज और धीमी) और पनवेल-डहाणू रोड एम. ई. एम. यू. एक्सप्रेस/मेलः फ्लाइंग रानी एस. एफ. एक्सप्रेस, गुजरात मेल, सौराष्ट्र मेल, रणकपुर एक्सप्रेस, लोक शक्ति एस. एफ. एक्सप्रेस, देहरादून एक्सप्रेस, खानदेश एक्सप्रेस, स्वराज एक्सप्रेस।"
+    }
+  ],
+  "alignment_checked": true,
+  "flores_overlap_checked": true
+}
