@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or the TourMT-Hi test set, please cite it as below."
+title: "TourMT-Hi: Tourism-Domain Machine Translation for English-Hindi and English-Maithili"
+abstract: >-
+  A tourism-domain test set and evaluation for English-to-Hindi, English-to-Maithili
+  and Hindi-to-English machine translation. We measure how much open MT models
+  (NLLB-200, IndicTrans2) degrade on tourism text compared with general-domain text
+  (FLORES-200), and test whether LoRA fine-tuning on previously seen versus new
+  in-domain data reduces the gap, including its effect on Maithili.
+authors:
+  - family-names: Bhatt
+    given-names: Karan
+repository-code: "https://github.com/prefierolasoledad/TourMT-Hi"
+license: MIT
+version: 0.1.0
+keywords:
+  - machine translation
+  - domain adaptation
+  - tourism
+  - Hindi
+  - Maithili
+  - low-resource languages
+  - IndicTrans2
+  - NLLB
+  - LoRA
