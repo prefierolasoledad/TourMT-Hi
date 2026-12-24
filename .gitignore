@@ -32,3 +32,7 @@ results/train_*_smoke.json
 
 # downloaded Wikivoyage pages (re-downloadable: revisions are pinned in data/tourism_test/wikivoyage_revisions.tsv)
 data/tourism_test/raw/
+
+# paper drafts (kept local / on Overleaf until the preprint is out)
+report/*
+!report/.gitkeep
