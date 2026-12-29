@@ -1,0 +1,18 @@
+{
+  "run_name": "lora-b-s43_tourism-test_en-hi",
+  "model": "ai4bharat/indictrans2-en-indic-dist-200M",
+  "test_set": "tourism",
+  "split": "test",
+  "direction": "en-hi",
+  "n_sentences": 375,
+  "normalization": "indicnlp-hi (nukta + alternative forms)",
+  "chrF++": 54.9,
+  "BLEU": 32.53,
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "COMET": 0.832,
+  "CometKiwi": 0.8548,
+  "comet_model": "Unbabel/wmt22-comet-da",
+  "kiwi_model": "Unbabel/wmt22-cometkiwi-da",
+  "evaluated_at": "2026-12-29 07:27:35"
+}
