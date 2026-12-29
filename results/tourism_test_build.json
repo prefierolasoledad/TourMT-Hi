@@ -1,0 +1,28 @@
+{
+  "sentences": 375,
+  "with_maithili": 0,
+  "by_category": {
+    "transport": 68,
+    "culture_religion": 61,
+    "accommodation": 52,
+    "safety_advice": 51,
+    "food": 49,
+    "history": 48,
+    "prices_times": 46
+  },
+  "by_category_maithili": {},
+  "ref_origin": {
+    "untagged": 354,
+    "own": 11,
+    "A": 6,
+    "B": 3,
+    "A+B": 1
+  },
+  "with_number": 195,
+  "hindi_minutes_total": 0,
+  "hindi_minutes_median": null,
+  "skipped": {
+    "maithili_translated_but_you_dropped": 0
+  },
+  "partial": false
+}
