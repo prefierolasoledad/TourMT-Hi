@@ -1,0 +1,70 @@
+{
+  "n_flores": 50,
+  "n_tourism": 375,
+  "systems": {
+    "it2-200m": {
+      "flores50_professional_refs": 61.5,
+      "flores50_your_refs": 64.16,
+      "tourism_your_refs": 54.99,
+      "gap_same_translator": -9.17,
+      "gap_ci95": [
+        -13.06,
+        -5.28
+      ]
+    },
+    "nllb600m": {
+      "flores50_professional_refs": 55.85,
+      "flores50_your_refs": 58.82,
+      "tourism_your_refs": 51.71,
+      "gap_same_translator": -7.11,
+      "gap_ci95": [
+        -10.51,
+        -3.41
+      ]
+    },
+    "lora-a-s42": {
+      "flores50_professional_refs": 60.76,
+      "flores50_your_refs": 63.3,
+      "tourism_your_refs": 54.8,
+      "gap_same_translator": -8.5
+    },
+    "lora-a-s43": {
+      "flores50_professional_refs": 61.94,
+      "flores50_your_refs": 63.03,
+      "tourism_your_refs": 54.43,
+      "gap_same_translator": -8.6
+    },
+    "lora-a-s44": {
+      "flores50_professional_refs": 60.99,
+      "flores50_your_refs": 63.91,
+      "tourism_your_refs": 54.56,
+      "gap_same_translator": -9.35
+    },
+    "lora-b-s42": {
+      "flores50_professional_refs": 61.01,
+      "flores50_your_refs": 64.01,
+      "tourism_your_refs": 54.86,
+      "gap_same_translator": -9.15
+    },
+    "lora-b-s43": {
+      "flores50_professional_refs": 60.74,
+      "flores50_your_refs": 63.76,
+      "tourism_your_refs": 54.9,
+      "gap_same_translator": -8.86
+    },
+    "lora-b-s44": {
+      "flores50_professional_refs": 61.32,
+      "flores50_your_refs": 63.64,
+      "tourism_your_refs": 54.75,
+      "gap_same_translator": -8.89
+    }
+  },
+  "your_refs_vs_draft_a_it2_1b": {
+    "flores": 65.73,
+    "tourism": 55.32
+  },
+  "your_refs_vs_draft_b_nllb_3b3": {
+    "flores": 64.35,
+    "tourism": 55.08
+  }
+}
