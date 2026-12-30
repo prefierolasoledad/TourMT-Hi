@@ -1,0 +1,10 @@
+{
+  "hindi_references": {
+    "annotator": "the author",
+    "sentences_decided": 448,
+    "sentences_kept": 375,
+    "total_hours_self_reported": [60, 65],
+    "note": "Self-reported rough total for all keep/drop decisions, categories and Hindi references (post-editing draft A = IndicTrans2-1B and draft B = NLLB-200 3.3B, or writing from scratch). Per-sentence minutes were not recorded.",
+    "reported_on": "2026-12-30"
+  }
+}

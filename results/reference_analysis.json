@@ -1,0 +1,102 @@
+{
+  "sentences_decided": 448,
+  "sentences_kept": 375,
+  "auto_origin": {
+    "edited": 363,
+    "B": 5,
+    "A=B": 4,
+    "A": 3
+  },
+  "share_used_unchanged": 0.032,
+  "drafts_identical": 40,
+  "manual_tags": {
+    "A": 6,
+    "own": 11,
+    "B": 3,
+    "A+B": 1,
+    "untagged": 354
+  },
+  "tag_problems": {
+    "tour00003": "tag A but the Hindi differs from draft A",
+    "tour00051": "tag own but the Hindi is identical to draft B",
+    "tour00086": "tag B but the Hindi differs from draft B",
+    "tour00104": "tag A but the Hindi differs from draft A",
+    "tour00179": "tag A but the Hindi differs from draft A",
+    "tour00185": "tag A but the Hindi differs from draft A",
+    "tour00352": "tag A but the Hindi differs from draft A",
+    "tour00361": "tag B but the Hindi differs from draft B",
+    "tour00363": "tag A but the Hindi differs from draft A",
+    "tour00390": "tag B but the Hindi differs from draft B"
+  },
+  "word_similarity_to_draft": {
+    "A": 0.569,
+    "B": 0.576
+  },
+  "closer_to": {
+    "A": 144,
+    "B": 158,
+    "tie": 73
+  },
+  "chrf_draft_vs_reference": {
+    "A": 55.28,
+    "B": 55.07
+  },
+  "by_category": {
+    "accommodation": {
+      "n": 52,
+      "used_unchanged": 1,
+      "similarity_A": 0.531,
+      "similarity_B": 0.546
+    },
+    "culture_religion": {
+      "n": 61,
+      "used_unchanged": 2,
+      "similarity_A": 0.607,
+      "similarity_B": 0.619
+    },
+    "food": {
+      "n": 49,
+      "used_unchanged": 0,
+      "similarity_A": 0.487,
+      "similarity_B": 0.469
+    },
+    "history": {
+      "n": 48,
+      "used_unchanged": 3,
+      "similarity_A": 0.627,
+      "similarity_B": 0.589
+    },
+    "prices_times": {
+      "n": 46,
+      "used_unchanged": 1,
+      "similarity_A": 0.56,
+      "similarity_B": 0.579
+    },
+    "safety_advice": {
+      "n": 51,
+      "used_unchanged": 3,
+      "similarity_A": 0.555,
+      "similarity_B": 0.612
+    },
+    "transport": {
+      "n": 68,
+      "used_unchanged": 2,
+      "similarity_A": 0.601,
+      "similarity_B": 0.598
+    }
+  },
+  "effort": {
+    "total_hours_self_reported": [
+      60,
+      65
+    ],
+    "minutes_per_decided_sentence": [
+      8.0,
+      8.7
+    ],
+    "minutes_per_kept_sentence": [
+      9.6,
+      10.4
+    ]
+  }
+}
